@@ -1,7 +1,8 @@
 ﻿import { motion } from 'framer-motion'
+import type { Variants } from 'framer-motion'
 
 export default function Education() {
-  const fadeUp = {
+  const fadeUp: Variants = {
     hidden: { opacity: 0, y: 40 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
   }
@@ -61,7 +62,6 @@ export default function Education() {
           </motion.div>
         </div>
 
-        {/* Cursos */}
         <div className="grid md:grid-cols-2 gap-6">
           {[1, 2].map((item, idx) => (
             <motion.div 
