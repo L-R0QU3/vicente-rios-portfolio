@@ -7,17 +7,17 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "clean": "Remove-Item -Recurse -Force dist,node_modules,.vite -ErrorAction SilentlyContinue"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.39.8",
     "@vicente-rios/shared": "workspace:*",
-    "clsx": "^2.1.1",
-    "framer-motion": "^14.12.0",
+    "framer-motion": "^11.0.8",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-helmet-async": "^3.0.0",
-    "react-router-dom": "^6.28.0",
-    "tailwind-merge": "^3.7.0"
+    "react-helmet-async": "^2.0.4",
+    "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
     "@types/node": "^22.9.0",

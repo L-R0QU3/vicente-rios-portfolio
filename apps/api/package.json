@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/server.ts",
     "build": "tsup",
-    "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit"
+    "start": "node --env-file=../../.env dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "clean": "Remove-Item -Recurse -Force dist,node_modules -ErrorAction SilentlyContinue"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "@vicente-rios/shared": "workspace:*",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",

@@ -11,4 +11,6 @@ export default defineConfig({
     alias: { '@': path.resolve(__dirname, './src') },
   },
   server: { port: 5173 },
+  // ESTA ES LA LÍNEA MÁGICA: Le dice a Vite que busque el .env en la raíz del monorepo
+  envDir: path.resolve(__dirname, '../../'),
 })

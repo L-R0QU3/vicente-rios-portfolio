@@ -1,7 +1,24 @@
-﻿import { profileData } from '@/lib/data'
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
+import { profileData } from '@/lib/data'
 
-export default function About() {
+interface AboutProps {
+  profile: {
+    about_lead: string
+    about_p1: string
+    about_p2: string
+    about_facts: any[]
+    avatar_url?: string
+  } | null
+}
+
+export default function About({ profile }: AboutProps) {
+  const lead = profile?.about_lead || profileData.about.lead
+  const p1 = profile?.about_p1 || profileData.about.p1
+  const p2 = profile?.about_p2 || profileData.about.p2
+  const facts = profile?.about_facts || profileData.about.facts
+  // Usamos la foto de la base de datos, o la de postimg como respaldo
+  const imageUrl = profile?.avatar_url || "https://i.postimg.cc/vmYbQMkX/imagen.png"
+
   return (
     <section id="perfil" className="py-24 md:py-32 bg-cream overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 md:gap-24 items-center">
@@ -16,9 +33,9 @@ export default function About() {
         >
           <div className="absolute inset-0 border-2 border-navy-700 translate-x-4 translate-y-4 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
           <img 
-            src="https://i.postimg.cc/vmYbQMkX/imagen.png" 
+            src={imageUrl} 
             alt="Vicente Ríos Valdivia" 
-            className="relative z-10 w-full aspect-[4/5] object-cover object-top saturate-75 contrast-105 transition-all duration-500 group-hover:saturate-100"
+            className="relative z-10 w-full aspect-[4/5] object-cover object-top saturate-75 contrast-105 transition-all duration-500 group-hover:saturate-100 bg-gray-200"
           />
           <div className="absolute -left-4 bottom-6 z-20 bg-sky-300 text-navy-950 px-4 py-2 font-mono text-xs uppercase tracking-widest shadow-lg">
             Vicente Ríos Valdivia · Chile
@@ -39,17 +56,17 @@ export default function About() {
             Conectar personas, procesos y oportunidades.
           </h2>
           <p className="font-display font-bold text-xl text-navy-950 leading-snug mb-6">
-            {profileData.about.lead}
+            {lead}
           </p>
           <div className="space-y-4 text-muted leading-relaxed">
-            <p>{profileData.about.p1}</p>
-            <p>{profileData.about.p2}</p>
+            <p>{p1}</p>
+            <p>{p2}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-4 mt-10 border-t border-navy-950/10 pt-6">
-            {profileData.about.facts.map((fact, idx) => (
+            {facts.map((fact: any, idx: number) => (
               <motion.div 
-                key={fact.label} 
+                key={fact.label || idx} 
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ delay: 0.4 + (idx * 0.1) }}
