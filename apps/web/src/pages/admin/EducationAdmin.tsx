@@ -8,7 +8,7 @@ export default function EducationAdmin() {
 
   const fetchItems = async () => {
     try {
-      const res = await fetch('http://localhost:4000/api/education')
+      const res = await fetch('${import.meta.env.VITE_API_URL}/api/education')
       const data = await res.json()
       
       // Verificamos que realmente sea una lista antes de guardarla
@@ -29,7 +29,7 @@ export default function EducationAdmin() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault()
     const { data: { session } } = await supabase.auth.getSession()
-    const url = isEditing ? `http://localhost:4000/api/education/${formData.id}` : 'http://localhost:4000/api/education'
+    const url = isEditing ? `${import.meta.env.VITE_API_URL}/api/education/${formData.id}` : '${import.meta.env.VITE_API_URL}/api/education'
     
     await fetch(url, {
       method: isEditing ? 'PUT' : 'POST',
@@ -45,7 +45,7 @@ export default function EducationAdmin() {
   const handleDelete = async (id: string) => {
     if (!confirm('¿Eliminar?')) return
     const { data: { session } } = await supabase.auth.getSession()
-    await fetch(`http://localhost:4000/api/education/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${session?.access_token}` } })
+    await fetch(`${import.meta.env.VITE_API_URL}/api/education/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${session?.access_token}` } })
     fetchItems()
   }
 

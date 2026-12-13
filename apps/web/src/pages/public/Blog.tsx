@@ -7,7 +7,7 @@ export default function Blog() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('http://localhost:4000/api/publications')
+    fetch('${import.meta.env.VITE_API_URL}/api/publications')
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) setPosts(data)
