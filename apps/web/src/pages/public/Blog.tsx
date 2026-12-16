@@ -1,3 +1,4 @@
+import { API_URL } from '@/lib/api'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -7,7 +8,7 @@ export default function Blog() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('${import.meta.env.VITE_API_URL}/api/publications')
+    fetch(`${API_URL}/api/publications`)
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) setPosts(data)

@@ -1,3 +1,4 @@
+import { API_URL } from '@/lib/api'
 import { useEffect, useState } from 'react'
 
 export function useProfile() {
@@ -5,7 +6,7 @@ export function useProfile() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('http://localhost:4000/api/profile')
+    fetch(`${API_URL}/api/profile`)
       .then(res => res.json())
       .then(data => {
         if (!data.error) setProfile(data)

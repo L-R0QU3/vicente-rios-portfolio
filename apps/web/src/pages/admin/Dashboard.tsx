@@ -1,5 +1,5 @@
+import { API_URL, getToken, uploadImage } from '@/lib/api'
 import { useEffect, useState } from 'react'
-import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/features/auth/AuthContext'
 
 export default function Dashboard() {
@@ -11,7 +11,7 @@ export default function Dashboard() {
   const [message, setMessage] = useState('')
 
   useEffect(() => {
-    fetch('http://localhost:4000/api/profile')
+    fetch(`${API_URL}/api/profile`)
       .then(res => res.json())
       .then(data => {
         setProfile(data)
@@ -29,18 +29,15 @@ export default function Dashboard() {
     if (!file) return
 
     setUploading(true)
-    const fileExt = file.name.split('.').pop()
-    const fileName = `perfil-${Date.now()}.${fileExt}`
 
-    const { error } = await supabase.storage.from('profile-images').upload(fileName, file)
-    
-    if (error) {
-      alert('Error al subir la imagen: ' + error.message)
+    let publicUrl: string
+    try {
+      publicUrl = await uploadImage(file, 'profile-images')
+    } catch (err: any) {
+      alert('Error al subir la imagen: ' + err.message)
       setUploading(false)
       return
     }
-
-    const { data: { publicUrl } } = supabase.storage.from('profile-images').getPublicUrl(fileName)
     setProfile({ ...profile, avatar_url: publicUrl })
     setUploading(false)
   }
@@ -50,13 +47,11 @@ export default function Dashboard() {
     setMessage('')
 
     try {
-      const { data: { session } } = await supabase.auth.getSession()
-      
-      const res = await fetch('http://localhost:4000/api/profile', {
+      const res = await fetch(`${API_URL}/api/profile`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${session?.access_token}`
+          'Authorization': `Bearer ${getToken()}`
         },
         body: JSON.stringify(profile)
       })

@@ -1,11 +1,12 @@
-﻿import { useEffect, useState } from 'react'
+import { API_URL } from '@/lib/api'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 export default function Skills() {
   const [skills, setSkills] = useState<any[]>([])
 
   useEffect(() => {
-    fetch('http://localhost:4000/api/skills')
+    fetch(`${API_URL}/api/skills`)
       .then(res => res.json())
       .then(data => { if (Array.isArray(data)) setSkills(data) })
   }, [])

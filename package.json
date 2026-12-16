@@ -9,12 +9,13 @@
     "pnpm": ">=9.0.0"
   },
   "scripts": {
-    "dev": "concurrently -n web,api -c cyan,magenta \"pnpm --filter @vicente-rios/web dev\" \"pnpm --filter @vicente-rios/api dev\"",
+    "dev": "concurrently -n web,worker -c cyan,magenta \"pnpm --filter @vicente-rios/web dev\" \"pnpm --filter @vicente-rios/worker dev\"",
     "dev:web": "pnpm --filter @vicente-rios/web dev",
-    "dev:api": "pnpm --filter @vicente-rios/api dev",
-    "build": "pnpm -r build",
+    "dev:api": "pnpm --filter @vicente-rios/worker dev",
     "typecheck": "pnpm -r typecheck",
-    "clean": "pnpm -r clean"
+    "clean": "pnpm -r clean",
+    "deploy": "pnpm --filter @vicente-rios/worker run deploy",
+    "build": "pnpm --filter @vicente-rios/web build"
   },
   "devDependencies": {
     "concurrently": "^9.1.0",

@@ -1,5 +1,5 @@
+import { API_URL, getToken } from '@/lib/api'
 import { useEffect, useState } from 'react'
-import { supabase } from '@/lib/supabase'
 
 export default function SkillsAdmin() {
   const [items, setItems] = useState<any[]>([])
@@ -8,7 +8,7 @@ export default function SkillsAdmin() {
 
   const fetchItems = async () => {
     try {
-      const res = await fetch('${import.meta.env.VITE_API_URL}/api/skills')
+      const res = await fetch(`${API_URL}/api/skills`)
       const data = await res.json()
       
       // Verificamos que realmente sea una lista antes de guardarla
@@ -28,12 +28,11 @@ export default function SkillsAdmin() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault()
-    const { data: { session } } = await supabase.auth.getSession()
-    const url = isEditing ? `${import.meta.env.VITE_API_URL}/api/skills/${formData.id}` : '${import.meta.env.VITE_API_URL}/api/skills'
+    const url = isEditing ? `${API_URL}/api/skills/${formData.id}` : `${API_URL}/api/skills`
     
     await fetch(url, {
       method: isEditing ? 'PUT' : 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${session?.access_token}` },
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` },
       body: JSON.stringify(formData)
     })
     
@@ -44,8 +43,7 @@ export default function SkillsAdmin() {
 
   const handleDelete = async (id: string) => {
     if (!confirm('¿Eliminar?')) return
-    const { data: { session } } = await supabase.auth.getSession()
-    await fetch(`${import.meta.env.VITE_API_URL}/api/skills/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${session?.access_token}` } })
+    await fetch(`${API_URL}/api/skills/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${getToken()}` } })
     fetchItems()
   }
 

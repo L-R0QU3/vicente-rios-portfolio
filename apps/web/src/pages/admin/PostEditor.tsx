@@ -1,6 +1,6 @@
+import { API_URL, getToken, uploadImage } from '@/lib/api'
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { supabase } from '@/lib/supabase'
 
 export default function PostEditor() {
   const { id } = useParams()
@@ -22,9 +22,8 @@ export default function PostEditor() {
   useEffect(() => {
     if (!isEditing) return
     const fetchPost = async () => {
-      const { data: { session } } = await supabase.auth.getSession()
-      const res = await fetch('http://localhost:4000/api/admin/publications', {
-        headers: { 'Authorization': `Bearer ${session?.access_token}` }
+      const res = await fetch(`${API_URL}/api/admin/publications`, {
+        headers: { 'Authorization': `Bearer ${getToken()}` }
       })
       const posts = await res.json()
       const current = posts.find((p: any) => p.id === id)
@@ -42,18 +41,15 @@ export default function PostEditor() {
     if (!file) return
 
     setUploading(true)
-    const fileExt = file.name.split('.').pop()
-    const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`
 
-    const { error } = await supabase.storage.from('blog-images').upload(fileName, file)
-    
-    if (error) {
-      alert('Error al subir la imagen: ' + error.message)
+    let publicUrl: string
+    try {
+      publicUrl = await uploadImage(file, 'blog-images')
+    } catch (err: any) {
+      alert('Error al subir la imagen: ' + err.message)
       setUploading(false)
       return
     }
-
-    const { data: { publicUrl } } = supabase.storage.from('blog-images').getPublicUrl(fileName)
     setPost({ ...post, featured_image_url: publicUrl })
     setUploading(false)
   }
@@ -62,18 +58,16 @@ export default function PostEditor() {
     if (!post.title) return alert('El título es obligatorio.')
     
     setLoading(true)
-    const { data: { session } } = await supabase.auth.getSession()
-    
     const postData = { ...post, slug: generateSlug(post.title) }
     
-    const url = isEditing ? `http://localhost:4000/api/publications/${id}` : 'http://localhost:4000/api/publications'
+    const url = isEditing ? `${API_URL}/api/publications/${id}` : `${API_URL}/api/publications`
     const method = isEditing ? 'PUT' : 'POST'
 
     await fetch(url, {
       method,
       headers: { 
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${session?.access_token}` 
+        'Authorization': `Bearer ${getToken()}` 
       },
       body: JSON.stringify(postData)
     })

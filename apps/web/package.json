@@ -11,7 +11,6 @@
     "clean": "Remove-Item -Recurse -Force dist,node_modules,.vite -ErrorAction SilentlyContinue"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.39.8",
     "@vicente-rios/shared": "workspace:*",
     "framer-motion": "^11.0.8",
     "react": "^18.3.1",

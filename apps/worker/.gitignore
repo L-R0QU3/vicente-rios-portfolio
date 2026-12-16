@@ -1,0 +1,4 @@
+.wrangler/
+.dev.vars
+.admin.sql
+node_modules/

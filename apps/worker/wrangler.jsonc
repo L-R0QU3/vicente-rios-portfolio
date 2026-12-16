@@ -1,0 +1,34 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "vicente-rios-portfolio",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-10-01",
+	// El Worker sirve el frontend (apps/web/dist) y la API en el mismo dominio.
+	"assets": {
+		"directory": "../web/dist",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": [
+			"/api/*",
+			"/media/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "vicente-rios-db",
+			// Pega aquí el id que entrega `wrangler d1 create vicente-rios-db`
+			"database_id": "6e6201c6-d538-48e7-ae3e-2df869d9f5ce",
+			"migrations_dir": "migrations"
+		},
+		{
+			"binding": "vicente_rios_db",
+			"database_name": "vicente-rios-db",
+			"database_id": "6e6201c6-d538-48e7-ae3e-2df869d9f5ce",
+			"remote": true
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+	// Secreto requerido: JWT_SECRET  ->  wrangler secret put JWT_SECRET
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@vicente-rios/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "pnpm --filter @vicente-rios/web build && wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:migrate:local": "wrangler d1 migrations apply vicente-rios-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply vicente-rios-db --remote",
+    "db:seed:local": "wrangler d1 execute vicente-rios-db --local --file=seed/seed.sql",
+    "db:seed:remote": "wrangler d1 execute vicente-rios-db --remote --file=seed/seed.sql",
+    "admin:local": "node scripts/create-admin.mjs --local",
+    "admin:remote": "node scripts/create-admin.mjs --remote"
+  },
+  "dependencies": {
+    "hono": "^4.10.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "typescript": "^5.6.3",
+    "wrangler": "^4.50.0"
+  }
+}

@@ -1,15 +1,14 @@
+import { API_URL, getToken } from '@/lib/api'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { supabase } from '@/lib/supabase'
 
 export default function Posts() {
   const [posts, setPosts] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
 
   const fetchPosts = async () => {
-    const { data: { session } } = await supabase.auth.getSession()
-    const res = await fetch('http://localhost:4000/api/admin/publications', {
-      headers: { 'Authorization': `Bearer ${session?.access_token}` }
+    const res = await fetch(`${API_URL}/api/admin/publications`, {
+      headers: { 'Authorization': `Bearer ${getToken()}` }
     })
     const data = await res.json()
     setPosts(Array.isArray(data) ? data : [])
@@ -21,10 +20,9 @@ export default function Posts() {
   const handleDelete = async (id: string) => {
     if (!confirm('¿Seguro que quieres eliminar esta publicación?')) return
     
-    const { data: { session } } = await supabase.auth.getSession()
-    await fetch(`http://localhost:4000/api/publications/${id}`, {
+    await fetch(`${API_URL}/api/publications/${id}`, {
       method: 'DELETE',
-      headers: { 'Authorization': `Bearer ${session?.access_token}` }
+      headers: { 'Authorization': `Bearer ${getToken()}` }
     })
     fetchPosts() // Recargar lista
   }

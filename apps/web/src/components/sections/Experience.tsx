@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react'
+import { API_URL } from '@/lib/api'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 export default function Experience() {
@@ -6,7 +7,7 @@ export default function Experience() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch('http://localhost:4000/api/experiences')
+    fetch(`${API_URL}/api/experiences`)
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) setExperiences(data)

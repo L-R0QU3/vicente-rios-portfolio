@@ -1,3 +1,4 @@
+import { API_URL } from '@/lib/api'
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 
@@ -8,7 +9,7 @@ export default function PostDetail() {
   const [error, setError] = useState(false)
 
   useEffect(() => {
-    fetch(`http://localhost:4000/api/publications/${slug}`)
+    fetch(`${API_URL}/api/publications/${slug}`)
       .then(res => {
         if (!res.ok) throw new Error('No encontrado')
         return res.json()

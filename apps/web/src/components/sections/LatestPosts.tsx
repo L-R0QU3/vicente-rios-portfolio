@@ -1,3 +1,4 @@
+import { API_URL } from '@/lib/api'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -6,7 +7,7 @@ export default function LatestPosts() {
 
   useEffect(() => {
     // Traemos todas las publicaciones y cortamos las 3 primeras
-    fetch('http://localhost:4000/api/publications')
+    fetch(`${API_URL}/api/publications`)
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) setPosts(data.slice(0, 3))

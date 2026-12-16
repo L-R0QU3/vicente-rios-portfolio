@@ -1,0 +1,2 @@
+# Copia como .dev.vars para desarrollo local (wrangler dev). Nunca lo subas a git.
+JWT_SECRET=cambia-esto-por-un-texto-largo-y-aleatorio
