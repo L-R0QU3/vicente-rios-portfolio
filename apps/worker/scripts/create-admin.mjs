@@ -36,7 +36,7 @@ writeFileSync('.admin.sql',
   `INSERT INTO admin_users (id, email, password_hash) VALUES ('${crypto.randomUUID()}', '${esc(email)}', '${hash}')\n` +
   `ON CONFLICT(email) DO UPDATE SET password_hash = excluded.password_hash;\n`)
 try {
-  execSync(`npx wrangler d1 execute vicente-rios-db ${target} --file=.admin.sql`, { stdio: 'inherit' })
+  execSync(`npx wrangler d1 execute vicente-rios-db ${target} --yes --file=.admin.sql`, { stdio: 'inherit' })
   console.log(`\nAdministrador ${email} listo (${target.slice(2)}).`)
 } finally {
   rmSync('.admin.sql', { force: true })

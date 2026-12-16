@@ -30,5 +30,4 @@
 	"observability": {
 		"enabled": true
 	}
-	// Secreto requerido: JWT_SECRET  ->  wrangler secret put JWT_SECRET
 }
